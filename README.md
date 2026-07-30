@@ -72,19 +72,20 @@ omission does not.
 
 **Observability is not the binding constraint. Locatability is.**
 
-We measured real Sentinel-2 L2A availability over 24 sampled parcels stratified across the
-four countries, using the Element 84 Earth Search STAC API, for the 12 months to 31 March
-2026, counting acquisitions with `eo:cloud_cover < 20`.
+We measured real Sentinel-2 L2A availability over **60 parcels**, 15 in each nation, using
+the Element 84 Earth Search STAC API, for the 12 months to 31 March 2026, counting
+acquisitions with `eo:cloud_cover < 20`.
 
 | Country | Parcels | Mean usable looks/yr | Mean months covered | Parcels with < 4 months |
 |---|---|---|---|---|
-| England | 6 | 42.7 | 9.8 / 12 | 0 |
-| Northern Ireland | 6 | 28.0 | 9.3 / 12 | 0 |
-| Wales | 6 | 24.2 | 7.3 / 12 | 0 |
-| Scotland | 6 | 19.2 | 8.5 / 12 | 0 |
+| England | 15 | 33.5 | 9.5 / 12 | 0 |
+| Wales | 15 | 33.1 | 7.7 / 12 | 0 |
+| Scotland | 15 | 28.9 | 8.4 / 12 | 0 |
+| Northern Ireland | 15 | 26.2 | 8.3 / 12 | 0 |
 
-Every sampled parcel had usable imagery in at least six months of the year. Scotland is
-cloudiest and England clearest, as expected. **The satellites are not the problem.** Free,
+Individual parcels range from 8 to 97 usable looks. Every sampled parcel had usable imagery
+in at least six months of the year. Scotland is the
+cloudiest and England the clearest, as expected. **The satellites are not the problem.** Free,
 public, 10 m imagery already observes UK woodland carbon projects roughly twice a month. The
 constraint is that for more than half of registered projects there is no boundary to point
 the imagery at.
@@ -98,7 +99,7 @@ python3.11 -m venv .venv
 ./.venv/bin/python src/fetch_register.py     # scrape WCC published statistics
 ./.venv/bin/python src/fetch_spatial.py      # pull 2,761 polygons from the live FeatureServer
 ./.venv/bin/python src/analyse_join.py       # the locatability finding
-./.venv/bin/python src/observability.py --sample 24   # real Sentinel-2 catalogue query
+./.venv/bin/python src/observability.py --sample 60   # real Sentinel-2 catalogue query
 ./.venv/bin/python src/apply_standard.py     # SHACL conformance over the real data
 ./.venv/bin/python -m pytest tests/ -q       # 14 tests: every rule fires on its negative case
 ```
@@ -119,8 +120,8 @@ holds the computed results.
 - **Vintage mismatch.** Register figures are to 31 March 2026; the spatial layer was queried
   30 July 2026 and refreshes quarterly. Some part of the gap may be timing rather than
   absence. This cannot be resolved from public data alone.
-- **O1 count is a sampling artefact, not a finding.** `apply_standard.py` reports 1,062 O1
-  violations simply because observability was measured for 23 projects, not 1,085. It is not
+- **O1 count is a sampling artefact, not a finding.** `apply_standard.py` reports O1
+  violations simply because observability was measured for a sample, not all 1,085 projects. It is not
   evidence that those parcels are unobservable.
 - **Group projects.** `Group_ID` / `Group_name` may allow one registration to map to many
   polygons or the reverse. Quantifying this needs the register's group structure, which is

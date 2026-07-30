@@ -1,12 +1,12 @@
 {
   "graph": {
     "projects_instantiated": 1085,
-    "triples": 16419,
-    "projects_with_measured_observability": 23
+    "triples": 16944,
+    "projects_with_measured_observability": 98
   },
   "conforms": false,
   "violations_by_rule": {
-    "O1": 1062,
+    "O1": 987,
     "A2": 17
   },
   "population_level_L2_failure": {
@@ -18,27 +18,27 @@
   },
   "observability_summary": {
     "England": {
-      "parcels": 6,
-      "mean_usable_scenes": 42.7,
-      "mean_months_covered": 9.8,
+      "parcels": 30,
+      "mean_usable_scenes": 32.4,
+      "mean_months_covered": 9.5,
       "parcels_with_fewer_than_4_months": 0
     },
     "Northern Ireland": {
-      "parcels": 6,
-      "mean_usable_scenes": 28.0,
-      "mean_months_covered": 9.3,
+      "parcels": 30,
+      "mean_usable_scenes": 29.9,
+      "mean_months_covered": 8.6,
       "parcels_with_fewer_than_4_months": 0
     },
     "Scotland": {
-      "parcels": 6,
-      "mean_usable_scenes": 19.2,
+      "parcels": 30,
+      "mean_usable_scenes": 26.6,
       "mean_months_covered": 8.5,
       "parcels_with_fewer_than_4_months": 0
     },
     "Wales": {
-      "parcels": 6,
-      "mean_usable_scenes": 24.2,
-      "mean_months_covered": 7.3,
+      "parcels": 30,
+      "mean_usable_scenes": 41.0,
+      "mean_months_covered": 8.3,
       "parcels_with_fewer_than_4_months": 0
     }
   }
