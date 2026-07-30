@@ -47,6 +47,16 @@ ex:prov1 a eovs:BoundaryProvenance ;
     eovs:derivationMethod "digitised by scheme team from OS MasterMap and aerial photography" ;
     eovs:boundaryConfidence eovs:Medium .
 
+ex:parcel1 eovs:corroboratedBy ex:corrob1 .
+
+ex:corrob1 a eovs:BoundaryCorroboration ;
+    eovs:contrastMethod "delta NDVI, inside boundary vs 100 m outside ring, Sentinel-2 B04/B08" ;
+    eovs:sceneIdentifier "S2A_30UVF_20250712_0_L2A" ;
+    eovs:sceneDate "2025-07-12"^^xsd:date ;
+    eovs:comparisonRingMetres "100"^^xsd:decimal ;
+    eovs:contrastIndex "0.130"^^xsd:decimal ;
+    eovs:discriminationVerdict eovs:Discriminating .
+
 ex:cap1 a eovs:ObservationCapability ;
     eovs:sensor "Sentinel-2 L2A" ;
     eovs:groundSampleDistanceM "10"^^xsd:decimal ;
@@ -105,6 +115,13 @@ def test_baseline_conforms():
         # A4: no verification period declared
         ("A4", lambda g: g.replace(
             'eovs:verificationPeriodYears "5"^^xsd:integer .', ".")),
+        # C1: corroboration measurement that does not say which scene it came from
+        ("C1", lambda g: g.replace(
+            'eovs:sceneIdentifier "S2A_30UVF_20250712_0_L2A" ;', "")),
+        # C2: weak contrast silently reported as if it corroborated
+        ("C2", lambda g: g.replace(
+            'eovs:contrastIndex "0.130"^^xsd:decimal ;\n    eovs:discriminationVerdict eovs:Discriminating .',
+            'eovs:contrastIndex "0.006"^^xsd:decimal .')),
     ],
 )
 def test_rule_fires(rule, mutation):
@@ -112,6 +129,14 @@ def test_rule_fires(rule, mutation):
     assert broken != GOOD, f"{rule}: mutation did not change the fixture"
     conforms, text = run(broken)
     assert not conforms, f"{rule}: violation was NOT detected. Rule cannot fail => not evidence."
+
+
+def test_weak_contrast_conforms_when_declared():
+    """The Scotland result: mean delta NDVI +0.006. Declared as not discriminating, it conforms."""
+    honest = GOOD.replace('eovs:contrastIndex "0.130"^^xsd:decimal ;\n    eovs:discriminationVerdict eovs:Discriminating .',
+                          'eovs:contrastIndex "0.006"^^xsd:decimal ;\n    eovs:discriminationVerdict eovs:NotDiscriminating .')
+    conforms, text = run(honest)
+    assert conforms, f"declared weak contrast should conform:\n{text}"
 
 
 def test_declared_unknown_conforms():

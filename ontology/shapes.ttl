@@ -135,3 +135,39 @@ eovs:A4_VerificationPeriodDeclared a sh:NodeShape ;
         sh:path eovs:verificationPeriodYears ;
         sh:minCount 1 ; sh:datatype xsd:integer ;
         sh:message "A4: project must declare its verification period, otherwise required observation cadence is undefined." ] .
+
+
+## ========================================================== CORROBORATION
+
+# C1-C2 extend attributability with evidence from the imagery itself. They exist because
+# a contrast measurement that does not say how it was produced, or that quietly reports a
+# weak contrast as corroboration, is not evidence.
+
+eovs:C1_CorroborationFullySpecified a sh:NodeShape ;
+    sh:targetClass eovs:BoundaryCorroboration ;
+    sh:property [ sh:path eovs:contrastMethod ; sh:minCount 1 ;
+        sh:message "C1: a corroboration measurement must state its method, e.g. delta NDVI inside boundary versus outside ring." ] ;
+    sh:property [ sh:path eovs:sceneIdentifier ; sh:minCount 1 ;
+        sh:message "C1: a corroboration measurement must identify the scene it was computed from." ] ;
+    sh:property [ sh:path eovs:sceneDate ; sh:minCount 1 ; sh:datatype xsd:date ;
+        sh:message "C1: a corroboration measurement must state the acquisition date. Season changes the answer." ] ;
+    sh:property [ sh:path eovs:comparisonRingMetres ; sh:minCount 1 ;
+        sh:message "C1: a corroboration measurement must state the outside comparison geometry." ] ;
+    sh:property [ sh:path eovs:contrastIndex ; sh:minCount 1 ;
+        sh:message "C1: a corroboration measurement must report the measured contrast." ] .
+
+eovs:C2_WeakContrastDeclared a sh:NodeShape ;
+    sh:targetClass eovs:BoundaryCorroboration ;
+    sh:sparql [
+        sh:message "C2: contrast is at or below the discrimination threshold but the record does not declare eovs:NotDiscriminating or eovs:Inconclusive. A weak result must be stated, not left silent." ;
+        sh:prefixes eovs: ;
+        sh:select """
+            PREFIX eovs: <https://w3id.org/eovs#>
+            SELECT $this WHERE {
+                $this eovs:contrastIndex ?d .
+                FILTER (?d <= 0.02)
+                FILTER NOT EXISTS {
+                    $this eovs:discriminationVerdict ?v .
+                    FILTER (?v IN (eovs:NotDiscriminating, eovs:Inconclusive))
+                }
+            }""" ] .

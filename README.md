@@ -6,13 +6,18 @@ A machine-checkable standard for the three things that must hold before satellit
 observation can verify a woodland carbon unit, a peatland carbon unit, a biodiversity net
 gain unit, or any other payment-on-outcome environmental instrument:
 
+**The problem is a crosswalk failure.** Three systems describe the same carbon unit and none
+can be joined to the others: the **scheme register**, which issues units; the **spatial
+dataset**, which holds boundaries; and the **EO catalogue**, which holds the imagery.
+
 | | Failure point | The question |
 |---|---|---|
 | **L1-L4** | **Locatability** | Do we know where the ground is? |
 | **O1-O3** | **Observability** | Can a sensor see that ground, at the cadence the scheme requires? |
 | **A1-A4** | **Attributability** | Does the observation attach to the unit that was actually sold? |
+| **C1-C2** | **Corroboration** | Does the imagery itself agree the boundary is what it claims? |
 
-Eleven SHACL rules. Every rule has a negative test case asserting it fires. A check that
+Thirteen SHACL rules. Every rule has a negative test case asserting it fires. A check that
 cannot fail is not evidence.
 
 ---
@@ -90,6 +95,37 @@ public, 10 m imagery already observes UK woodland carbon projects roughly twice 
 constraint is that for more than half of registered projects there is no boundary to point
 the imagery at.
 
+## Corroboration: reading the pixels, not just the catalogue
+
+C1-C2 consume a measurement made from the rasters themselves. For a stratified sample of
+validated and verified parcels we take the published boundary, reproject it into the scene
+CRS, do a windowed read of Sentinel-2 B04 and B08 from the Cloud Optimised GeoTIFFs, handle
+the baseline 04.00 BOA offset, and compare mean NDVI **inside** the boundary against a 100 m
+ring **outside** it.
+
+**15 parcels, 48,187 pixels, 12 distinct scenes, two UTM zones, May to July 2025.**
+
+| Result | Parcels | Share |
+|---|---|---|
+| Clearly greener inside (delta > 0.10) | 2 | 13% |
+| Modestly greener inside (0.02 to 0.10) | 7 | 47% |
+| Indistinguishable (abs delta < 0.02) | 4 | 27% |
+| Greener **outside** than inside | 2 | 13% |
+
+Mean delta NDVI **0.041**, median 0.0297, sd 0.0935.
+By nation: England +0.096, Northern Ireland +0.043, Wales +0.035, **Scotland +0.006**.
+
+**6 of 15 parcels are not meaningfully greener than the land around them.**
+
+**This is not evidence of wrongdoing, and the standard says so in the vocabulary.** Young
+planting, already-vegetated uplands, boundary generalisation and early-season acquisition all
+suppress contrast. The correct conclusion is narrower and more useful: **a greenness check
+alone cannot corroborate a woodland carbon unit.** That is precisely why the semantic layer
+matters. Rule **C2** exists to stop a weak contrast being reported as if it corroborated
+anything: if the contrast is at or below the discrimination threshold, the record must
+declare `eovs:NotDiscriminating` or `eovs:Inconclusive`. Silence fails; an honest
+"the imagery does not settle this" conforms.
+
 ## Reproduce it
 
 ```bash
@@ -101,7 +137,8 @@ python3.11 -m venv .venv
 ./.venv/bin/python src/analyse_join.py       # the locatability finding
 ./.venv/bin/python src/observability.py --sample 60   # real Sentinel-2 catalogue query
 ./.venv/bin/python src/apply_standard.py     # SHACL conformance over the real data
-./.venv/bin/python -m pytest tests/ -q       # 14 tests: every rule fires on its negative case
+./.venv/bin/python src/boundary_corroboration.py --sample 32 --cloud 25   # pixel-level NDVI
+./.venv/bin/python -m pytest tests/ -q       # 17 tests: every rule fires on its negative case
 ```
 
 `data/raw/` is not committed (53 MB); the fetch scripts regenerate it. `data/derived/`

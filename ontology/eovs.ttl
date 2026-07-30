@@ -90,6 +90,30 @@ eovs:verificationPeriodYears a owl:DatatypeProperty ; rdfs:range xsd:integer .
 
 ## ---------------------------------------------------------------- vocabularies
 
+eovs:BoundaryCorroboration a owl:Class ;
+    rdfs:subClassOf sosa:Observation ;
+    rdfs:label "Boundary corroboration" ;
+    rdfs:comment "A measurement testing whether imagery distinguishes the interior of a published boundary from the land immediately outside it." .
+
+eovs:corroboratedBy a owl:ObjectProperty ;
+    rdfs:domain eovs:Parcel ; rdfs:range eovs:BoundaryCorroboration .
+
+eovs:contrastIndex a owl:DatatypeProperty ;
+    rdfs:comment "Difference in the chosen index between inside the boundary and an outside comparison ring, e.g. delta NDVI." .
+eovs:contrastMethod a owl:DatatypeProperty .
+eovs:comparisonRingMetres a owl:DatatypeProperty ; rdfs:range xsd:decimal .
+eovs:sceneIdentifier a owl:DatatypeProperty .
+eovs:sceneDate a owl:DatatypeProperty ; rdfs:range xsd:date .
+eovs:discriminationVerdict a owl:DatatypeProperty ;
+    rdfs:range eovs:DiscriminationLevel ;
+    rdfs:comment "Explicit interpretation of the contrast. A weak contrast must be declared, not passed over in silence." .
+
+eovs:DiscriminationLevel a owl:Class ; rdfs:subClassOf skos:Concept .
+eovs:Discriminating    a eovs:DiscriminationLevel ; skos:prefLabel "discriminating" .
+eovs:NotDiscriminating a eovs:DiscriminationLevel ; skos:prefLabel "not discriminating" ;
+    rdfs:comment "Imagery does not distinguish interior from surroundings. This is not evidence of wrongdoing: young planting, surrounding vegetation and boundary generalisation all suppress contrast. It means a greenness check alone cannot corroborate this unit." .
+eovs:Inconclusive      a eovs:DiscriminationLevel ; skos:prefLabel "inconclusive" .
+
 eovs:ConfidenceLevel a owl:Class ; rdfs:subClassOf skos:Concept .
 eovs:High     a eovs:ConfidenceLevel ; skos:prefLabel "high" .
 eovs:Medium   a eovs:ConfidenceLevel ; skos:prefLabel "medium" .
