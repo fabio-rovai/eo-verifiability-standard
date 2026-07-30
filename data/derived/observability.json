@@ -1,0 +1,695 @@
+{
+  "stac_api": "https://earth-search.aws.element84.com/v1/search",
+  "collection": "sentinel-2-l2a",
+  "window": {
+    "start": "2025-04-01",
+    "end": "2026-03-31"
+  },
+  "usable_look_definition": "eo:cloud_cover < 20.0",
+  "sample_seed": 20260730,
+  "parcels_sampled": 24,
+  "by_country": {
+    "England": {
+      "parcels": 6,
+      "mean_usable_scenes": 42.7,
+      "mean_months_covered": 9.8,
+      "parcels_with_fewer_than_4_months": 0
+    },
+    "Northern Ireland": {
+      "parcels": 6,
+      "mean_usable_scenes": 28.0,
+      "mean_months_covered": 9.3,
+      "parcels_with_fewer_than_4_months": 0
+    },
+    "Scotland": {
+      "parcels": 6,
+      "mean_usable_scenes": 19.2,
+      "mean_months_covered": 8.5,
+      "parcels_with_fewer_than_4_months": 0
+    },
+    "Wales": {
+      "parcels": 6,
+      "mean_usable_scenes": 24.2,
+      "mean_months_covered": 7.3,
+      "parcels_with_fewer_than_4_months": 0
+    }
+  },
+  "usable_looks_by_calendar_month": {
+    "01": 10,
+    "02": 16,
+    "03": 22,
+    "04": 24,
+    "05": 24,
+    "06": 10,
+    "07": 21,
+    "08": 14,
+    "09": 19,
+    "10": 6,
+    "11": 23,
+    "12": 21
+  },
+  "records": [
+    {
+      "project_id": "104000000028866",
+      "country": "England",
+      "status": "Validated",
+      "area_ha": 0.6561932,
+      "bbox_wgs84": [
+        -1.19569,
+        52.91738,
+        -1.19227,
+        52.91973
+      ],
+      "scenes_matched_api": 202,
+      "scenes_distinct": 202,
+      "scenes_usable": 31,
+      "distinct_months_with_usable_look": 10,
+      "months": [
+        "2025-04",
+        "2025-05",
+        "2025-06",
+        "2025-07",
+        "2025-09",
+        "2025-11",
+        "2025-12",
+        "2026-01",
+        "2026-02",
+        "2026-03"
+      ]
+    },
+    {
+      "project_id": "104000000028397",
+      "country": "England",
+      "status": "Validated",
+      "area_ha": 0.3551107,
+      "bbox_wgs84": [
+        0.79394,
+        52.70193,
+        0.79725,
+        52.71087
+      ],
+      "scenes_matched_api": 401,
+      "scenes_distinct": 401,
+      "scenes_usable": 66,
+      "distinct_months_with_usable_look": 12,
+      "months": [
+        "2025-04",
+        "2025-05",
+        "2025-06",
+        "2025-07",
+        "2025-08",
+        "2025-09",
+        "2025-10",
+        "2025-11",
+        "2025-12",
+        "2026-01",
+        "2026-02",
+        "2026-03"
+      ]
+    },
+    {
+      "project_id": "104000000026267",
+      "country": "England",
+      "status": "Validated",
+      "area_ha": 5.449536,
+      "bbox_wgs84": [
+        -2.8706,
+        53.09086,
+        -2.84452,
+        53.13925
+      ],
+      "scenes_matched_api": 406,
+      "scenes_distinct": 406,
+      "scenes_usable": 49,
+      "distinct_months_with_usable_look": 8,
+      "months": [
+        "2025-04",
+        "2025-05",
+        "2025-07",
+        "2025-09",
+        "2025-11",
+        "2025-12",
+        "2026-01",
+        "2026-03"
+      ]
+    },
+    {
+      "project_id": "104000000026526",
+      "country": "England",
+      "status": "Validated",
+      "area_ha": 16.86546,
+      "bbox_wgs84": [
+        -1.85926,
+        55.18626,
+        -1.84289,
+        55.19197
+      ],
+      "scenes_matched_api": 205,
+      "scenes_distinct": 205,
+      "scenes_usable": 19,
+      "distinct_months_with_usable_look": 9,
+      "months": [
+        "2025-04",
+        "2025-05",
+        "2025-07",
+        "2025-08",
+        "2025-09",
+        "2025-10",
+        "2025-12",
+        "2026-02",
+        "2026-03"
+      ]
+    },
+    {
+      "project_id": "104000000028010",
+      "country": "England",
+      "status": "Validated",
+      "area_ha": 6.156546,
+      "bbox_wgs84": [
+        -1.38869,
+        52.99143,
+        -1.37939,
+        52.99648
+      ],
+      "scenes_matched_api": 407,
+      "scenes_distinct": 407,
+      "scenes_usable": 60,
+      "distinct_months_with_usable_look": 10,
+      "months": [
+        "2025-04",
+        "2025-05",
+        "2025-06",
+        "2025-07",
+        "2025-09",
+        "2025-11",
+        "2025-12",
+        "2026-01",
+        "2026-02",
+        "2026-03"
+      ]
+    },
+    {
+      "project_id": "104000000026253",
+      "country": "England",
+      "status": "Validated",
+      "area_ha": 8.605906,
+      "bbox_wgs84": [
+        -0.80599,
+        53.03696,
+        -0.80258,
+        53.04435
+      ],
+      "scenes_matched_api": 200,
+      "scenes_distinct": 200,
+      "scenes_usable": 31,
+      "distinct_months_with_usable_look": 10,
+      "months": [
+        "2025-04",
+        "2025-05",
+        "2025-06",
+        "2025-07",
+        "2025-09",
+        "2025-11",
+        "2025-12",
+        "2026-01",
+        "2026-02",
+        "2026-03"
+      ]
+    },
+    {
+      "project_id": "104000000014499",
+      "country": "Northern Ireland",
+      "status": "Verified",
+      "area_ha": 15.73769,
+      "bbox_wgs84": [
+        -7.21871,
+        54.9132,
+        -7.20468,
+        54.94657
+      ],
+      "scenes_matched_api": 390,
+      "scenes_distinct": 390,
+      "scenes_usable": 32,
+      "distinct_months_with_usable_look": 11,
+      "months": [
+        "2025-04",
+        "2025-05",
+        "2025-06",
+        "2025-07",
+        "2025-08",
+        "2025-09",
+        "2025-11",
+        "2025-12",
+        "2026-01",
+        "2026-02",
+        "2026-03"
+      ]
+    },
+    {
+      "project_id": "104000000028932",
+      "country": "Northern Ireland",
+      "status": "Validated",
+      "area_ha": 5.342152,
+      "bbox_wgs84": [
+        -6.79878,
+        55.11283,
+        -6.78855,
+        55.12007
+      ],
+      "scenes_matched_api": 196,
+      "scenes_distinct": 196,
+      "scenes_usable": 17,
+      "distinct_months_with_usable_look": 9,
+      "months": [
+        "2025-04",
+        "2025-05",
+        "2025-07",
+        "2025-08",
+        "2025-09",
+        "2025-11",
+        "2025-12",
+        "2026-02",
+        "2026-03"
+      ]
+    },
+    {
+      "project_id": "104000000028307",
+      "country": "Northern Ireland",
+      "status": "Validated",
+      "area_ha": 1.856535,
+      "bbox_wgs84": [
+        -7.3817,
+        54.38966,
+        -7.37333,
+        54.39787
+      ],
+      "scenes_matched_api": 391,
+      "scenes_distinct": 391,
+      "scenes_usable": 26,
+      "distinct_months_with_usable_look": 9,
+      "months": [
+        "2025-04",
+        "2025-05",
+        "2025-06",
+        "2025-07",
+        "2025-11",
+        "2025-12",
+        "2026-01",
+        "2026-02",
+        "2026-03"
+      ]
+    },
+    {
+      "project_id": "104000000027978",
+      "country": "Northern Ireland",
+      "status": "Validated",
+      "area_ha": 21.23533,
+      "bbox_wgs84": [
+        -5.96758,
+        54.64821,
+        -5.94834,
+        54.66042
+      ],
+      "scenes_matched_api": 397,
+      "scenes_distinct": 397,
+      "scenes_usable": 41,
+      "distinct_months_with_usable_look": 9,
+      "months": [
+        "2025-04",
+        "2025-05",
+        "2025-06",
+        "2025-07",
+        "2025-09",
+        "2025-11",
+        "2025-12",
+        "2026-02",
+        "2026-03"
+      ]
+    },
+    {
+      "project_id": "104000000028307",
+      "country": "Northern Ireland",
+      "status": "Validated",
+      "area_ha": 10.74679,
+      "bbox_wgs84": [
+        -7.37983,
+        54.38978,
+        -7.37405,
+        54.39576
+      ],
+      "scenes_matched_api": 391,
+      "scenes_distinct": 391,
+      "scenes_usable": 26,
+      "distinct_months_with_usable_look": 9,
+      "months": [
+        "2025-04",
+        "2025-05",
+        "2025-06",
+        "2025-07",
+        "2025-11",
+        "2025-12",
+        "2026-01",
+        "2026-02",
+        "2026-03"
+      ]
+    },
+    {
+      "project_id": "104000000028308",
+      "country": "Northern Ireland",
+      "status": "Validated",
+      "area_ha": 2.187846,
+      "bbox_wgs84": [
+        -7.33854,
+        54.40296,
+        -7.33178,
+        54.40596
+      ],
+      "scenes_matched_api": 391,
+      "scenes_distinct": 391,
+      "scenes_usable": 26,
+      "distinct_months_with_usable_look": 9,
+      "months": [
+        "2025-04",
+        "2025-05",
+        "2025-06",
+        "2025-07",
+        "2025-11",
+        "2025-12",
+        "2026-01",
+        "2026-02",
+        "2026-03"
+      ]
+    },
+    {
+      "project_id": "104000000012425",
+      "country": "Scotland",
+      "status": "Validated",
+      "area_ha": 150.7795,
+      "bbox_wgs84": [
+        -4.81624,
+        57.19598,
+        -4.78681,
+        57.21543
+      ],
+      "scenes_matched_api": 194,
+      "scenes_distinct": 194,
+      "scenes_usable": 21,
+      "distinct_months_with_usable_look": 9,
+      "months": [
+        "2025-04",
+        "2025-05",
+        "2025-06",
+        "2025-07",
+        "2025-08",
+        "2025-10",
+        "2025-11",
+        "2025-12",
+        "2026-02"
+      ]
+    },
+    {
+      "project_id": "104000000026719",
+      "country": "Scotland",
+      "status": "Validated",
+      "area_ha": 4.069005,
+      "bbox_wgs84": [
+        -4.51237,
+        57.94759,
+        -4.50246,
+        57.95184
+      ],
+      "scenes_matched_api": 192,
+      "scenes_distinct": 192,
+      "scenes_usable": 16,
+      "distinct_months_with_usable_look": 9,
+      "months": [
+        "2025-04",
+        "2025-05",
+        "2025-07",
+        "2025-08",
+        "2025-09",
+        "2025-11",
+        "2025-12",
+        "2026-02",
+        "2026-03"
+      ]
+    },
+    {
+      "project_id": "104000000027890",
+      "country": "Scotland",
+      "status": "Validated",
+      "area_ha": 67.46847,
+      "bbox_wgs84": [
+        -4.16601,
+        55.41001,
+        -4.14292,
+        55.42687
+      ],
+      "scenes_matched_api": 199,
+      "scenes_distinct": 199,
+      "scenes_usable": 22,
+      "distinct_months_with_usable_look": 8,
+      "months": [
+        "2025-04",
+        "2025-05",
+        "2025-08",
+        "2025-09",
+        "2025-10",
+        "2025-11",
+        "2025-12",
+        "2026-01"
+      ]
+    },
+    {
+      "project_id": "104000000027128",
+      "country": "Scotland",
+      "status": "Validated",
+      "area_ha": 38.71355,
+      "bbox_wgs84": [
+        -4.39701,
+        57.43022,
+        -4.36491,
+        57.4453
+      ],
+      "scenes_matched_api": 200,
+      "scenes_distinct": 200,
+      "scenes_usable": 19,
+      "distinct_months_with_usable_look": 8,
+      "months": [
+        "2025-04",
+        "2025-05",
+        "2025-08",
+        "2025-10",
+        "2025-11",
+        "2025-12",
+        "2026-02",
+        "2026-03"
+      ]
+    },
+    {
+      "project_id": "104000000028020",
+      "country": "Scotland",
+      "status": "Validated",
+      "area_ha": 43.8195,
+      "bbox_wgs84": [
+        -2.64508,
+        57.15057,
+        -2.61984,
+        57.17164
+      ],
+      "scenes_matched_api": 204,
+      "scenes_distinct": 204,
+      "scenes_usable": 21,
+      "distinct_months_with_usable_look": 8,
+      "months": [
+        "2025-04",
+        "2025-05",
+        "2025-08",
+        "2025-09",
+        "2025-10",
+        "2025-11",
+        "2026-02",
+        "2026-03"
+      ]
+    },
+    {
+      "project_id": "104000000028191",
+      "country": "Scotland",
+      "status": "Validated",
+      "area_ha": 34.61615,
+      "bbox_wgs84": [
+        -4.13603,
+        57.92579,
+        -4.10079,
+        57.93909
+      ],
+      "scenes_matched_api": 192,
+      "scenes_distinct": 192,
+      "scenes_usable": 16,
+      "distinct_months_with_usable_look": 9,
+      "months": [
+        "2025-04",
+        "2025-05",
+        "2025-07",
+        "2025-08",
+        "2025-09",
+        "2025-11",
+        "2025-12",
+        "2026-02",
+        "2026-03"
+      ]
+    },
+    {
+      "project_id": "104000000028166",
+      "country": "Wales",
+      "status": "Validated",
+      "area_ha": 8.185324,
+      "bbox_wgs84": [
+        -3.74404,
+        51.73248,
+        -3.71671,
+        51.73673
+      ],
+      "scenes_matched_api": 203,
+      "scenes_distinct": 203,
+      "scenes_usable": 25,
+      "distinct_months_with_usable_look": 8,
+      "months": [
+        "2025-04",
+        "2025-05",
+        "2025-07",
+        "2025-08",
+        "2025-09",
+        "2025-11",
+        "2025-12",
+        "2026-03"
+      ]
+    },
+    {
+      "project_id": "104000000028090",
+      "country": "Wales",
+      "status": "Validated",
+      "area_ha": 3.13231,
+      "bbox_wgs84": [
+        -4.00451,
+        52.04142,
+        -3.99484,
+        52.04703
+      ],
+      "scenes_matched_api": 203,
+      "scenes_distinct": 203,
+      "scenes_usable": 25,
+      "distinct_months_with_usable_look": 8,
+      "months": [
+        "2025-04",
+        "2025-05",
+        "2025-07",
+        "2025-08",
+        "2025-09",
+        "2025-11",
+        "2025-12",
+        "2026-03"
+      ]
+    },
+    {
+      "project_id": "104000000027347",
+      "country": "Wales",
+      "status": "Validated",
+      "area_ha": 31.46103,
+      "bbox_wgs84": [
+        -3.79068,
+        51.65616,
+        -3.76673,
+        51.66742
+      ],
+      "scenes_matched_api": 203,
+      "scenes_distinct": 203,
+      "scenes_usable": 26,
+      "distinct_months_with_usable_look": 8,
+      "months": [
+        "2025-04",
+        "2025-05",
+        "2025-07",
+        "2025-08",
+        "2025-09",
+        "2025-11",
+        "2025-12",
+        "2026-03"
+      ]
+    },
+    {
+      "project_id": "104000000012613",
+      "country": "Wales",
+      "status": "Validated",
+      "area_ha": 15.33606,
+      "bbox_wgs84": [
+        -3.40535,
+        52.68425,
+        -3.27306,
+        52.71272
+      ],
+      "scenes_matched_api": 205,
+      "scenes_distinct": 205,
+      "scenes_usable": 22,
+      "distinct_months_with_usable_look": 6,
+      "months": [
+        "2025-04",
+        "2025-05",
+        "2025-07",
+        "2025-09",
+        "2025-11",
+        "2026-03"
+      ]
+    },
+    {
+      "project_id": "104000000028346",
+      "country": "Wales",
+      "status": "Validated",
+      "area_ha": 6.706477,
+      "bbox_wgs84": [
+        -3.57733,
+        51.98663,
+        -3.54322,
+        52.00985
+      ],
+      "scenes_matched_api": 203,
+      "scenes_distinct": 203,
+      "scenes_usable": 25,
+      "distinct_months_with_usable_look": 8,
+      "months": [
+        "2025-04",
+        "2025-05",
+        "2025-07",
+        "2025-08",
+        "2025-09",
+        "2025-11",
+        "2025-12",
+        "2026-03"
+      ]
+    },
+    {
+      "project_id": "104000000026428",
+      "country": "Wales",
+      "status": "Verified",
+      "area_ha": 1.141519,
+      "bbox_wgs84": [
+        -3.48002,
+        52.41981,
+        -3.47348,
+        52.42461
+      ],
+      "scenes_matched_api": 206,
+      "scenes_distinct": 206,
+      "scenes_usable": 22,
+      "distinct_months_with_usable_look": 6,
+      "months": [
+        "2025-04",
+        "2025-05",
+        "2025-07",
+        "2025-09",
+        "2025-11",
+        "2026-03"
+      ]
+    }
+  ]
+}

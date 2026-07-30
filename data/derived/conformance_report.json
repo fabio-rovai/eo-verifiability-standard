@@ -1,0 +1,45 @@
+{
+  "graph": {
+    "projects_instantiated": 1085,
+    "triples": 16419,
+    "projects_with_measured_observability": 23
+  },
+  "conforms": false,
+  "violations_by_rule": {
+    "O1": 1062,
+    "A2": 17
+  },
+  "population_level_L2_failure": {
+    "note": "Projects absent from the spatial dataset cannot be instantiated because the register is not published as a bulk per-project download. They are counted from the published aggregate statistics instead.",
+    "registered_projects": 2347.0,
+    "projects_with_a_published_boundary": 1085,
+    "projects_failing_L2": 1262.0,
+    "pct_failing_L2": 53.8
+  },
+  "observability_summary": {
+    "England": {
+      "parcels": 6,
+      "mean_usable_scenes": 42.7,
+      "mean_months_covered": 9.8,
+      "parcels_with_fewer_than_4_months": 0
+    },
+    "Northern Ireland": {
+      "parcels": 6,
+      "mean_usable_scenes": 28.0,
+      "mean_months_covered": 9.3,
+      "parcels_with_fewer_than_4_months": 0
+    },
+    "Scotland": {
+      "parcels": 6,
+      "mean_usable_scenes": 19.2,
+      "mean_months_covered": 8.5,
+      "parcels_with_fewer_than_4_months": 0
+    },
+    "Wales": {
+      "parcels": 6,
+      "mean_usable_scenes": 24.2,
+      "mean_months_covered": 7.3,
+      "parcels_with_fewer_than_4_months": 0
+    }
+  }
+}

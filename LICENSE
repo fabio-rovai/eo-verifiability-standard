@@ -1,0 +1,12 @@
+Standard, vocabulary, SHACL shapes and documentation: CC BY 4.0
+  https://creativecommons.org/licenses/by/4.0/
+
+Code in src/ and tests/: Apache License 2.0
+  https://www.apache.org/licenses/LICENSE-2.0
+
+Copyright 2026 Kampakis and Co Ltd (The Tesseract Academy)
+
+Source data is not redistributed. The Woodland Carbon Code spatial dataset is
+Crown copyright, Open Government Licence v3.0. Woodland Carbon Code published
+statistics are reproduced from woodlandcarboncode.org.uk. The fetch scripts
+retrieve both from source.

@@ -1,0 +1,155 @@
+# EO Verifiability Standard
+
+**Can a nature-finance unit be verified from space?**
+
+A machine-checkable standard for the three things that must hold before satellite Earth
+observation can verify a woodland carbon unit, a peatland carbon unit, a biodiversity net
+gain unit, or any other payment-on-outcome environmental instrument:
+
+| | Failure point | The question |
+|---|---|---|
+| **L1-L4** | **Locatability** | Do we know where the ground is? |
+| **O1-O3** | **Observability** | Can a sensor see that ground, at the cadence the scheme requires? |
+| **A1-A4** | **Attributability** | Does the observation attach to the unit that was actually sold? |
+
+Eleven SHACL rules. Every rule has a negative test case asserting it fires. A check that
+cannot fail is not evidence.
+
+---
+
+## The headline finding
+
+**1,262 of 2,347 registered UK Woodland Carbon Code projects (53.8%) have no published
+boundary. They cannot be verified from satellite EO, because they cannot be located.**
+
+Computed from two authoritative public sources, both fetched by scripts in this repository:
+
+- **The register.** Woodland Carbon Code published statistics, "up to 31 March 2026":
+  2,347 projects, 109,266 ha, 32.2 Mt CO2e projected.
+- **The map.** The open spatial dataset (Forest Research / Scottish Forestry, Open
+  Government Licence v3.0, EPSG:27700): 2,761 polygons resolving to **1,085 distinct
+  Project_IDs**, 90,536 ha.
+
+| | Registered projects | With a boundary | Unmapped | % unmapped | Registered ha | Mapped ha | % area unmapped |
+|---|---|---|---|---|---|---|---|
+| England | 1,001 | 340 | 661 | **66.0%** | 15,094 | 8,941 | 40.8% |
+| Wales | 260 | 89 | 171 | **65.8%** | 3,661 | 3,002 | 18.0% |
+| Scotland | 971 | 631 | 340 | 35.0% | 89,394 | 78,136 | 12.6% |
+| Northern Ireland | 115 | 25 | 90 | **78.3%** | 1,117 | 456 | 59.2% |
+| **UK** | **2,347** | **1,085** | **1,262** | **53.8%** | **109,266** | **90,536** | **17.1%** |
+
+### The gap is concentrated in small projects
+
+By area only 17.1% is unmapped; by project count 53.8% is. Both numbers are true and the
+divergence is the point. Mapped projects average **83.4 ha**; unmapped projects average
+**14.8 ha**. Large schemes get boundaries. Small ones do not.
+
+That is the wrong way round for assurance. Smallholder and farm-scale woodland creation is
+where additionality and permanence risk is highest, and where per-hectare monitoring cost is
+worst, so it is exactly the cohort that most needs cheap satellite verification. It is the
+cohort that cannot receive it.
+
+### Two further defects
+
+**The status vocabularies do not crosswalk.** The register uses Under development /
+Validated only / Verified at year 5 / Self-assessed at year 15. The map uses Under
+Development / Validated / Verified / **Not Delivered** / **Pending Review - Validation
+(Participant)**. The last two have no register counterpart. Rule A2 fires on **17 projects**
+whose lifecycle state cannot be reconciled between the two datasets.
+
+**Boundaries are interpreted, not asserted.** From the publisher's own lineage statement:
+> "The data capture is based on maps or shapefiles supplied by applicants for the Woodland
+> Carbon Code. The maps are digitised by the Woodland Carbon Code team, who interpret the
+> woodland creation boundaries using Ordnance Survey MasterMap, aerial photography,
+> available grant scheme data and other relevant datasets as guidance."
+
+The boundary against which any satellite observation would be judged is a third-party
+interpretation. The schema publishes no per-feature confidence or derivation attribute. Under
+this standard that is a **declarable unknown** (`eovs:Declared`), which conforms. Silent
+omission does not.
+
+## The honest negative result
+
+**Observability is not the binding constraint. Locatability is.**
+
+We measured real Sentinel-2 L2A availability over 24 sampled parcels stratified across the
+four countries, using the Element 84 Earth Search STAC API, for the 12 months to 31 March
+2026, counting acquisitions with `eo:cloud_cover < 20`.
+
+| Country | Parcels | Mean usable looks/yr | Mean months covered | Parcels with < 4 months |
+|---|---|---|---|---|
+| England | 6 | 42.7 | 9.8 / 12 | 0 |
+| Northern Ireland | 6 | 28.0 | 9.3 / 12 | 0 |
+| Wales | 6 | 24.2 | 7.3 / 12 | 0 |
+| Scotland | 6 | 19.2 | 8.5 / 12 | 0 |
+
+Every sampled parcel had usable imagery in at least six months of the year. Scotland is
+cloudiest and England clearest, as expected. **The satellites are not the problem.** Free,
+public, 10 m imagery already observes UK woodland carbon projects roughly twice a month. The
+constraint is that for more than half of registered projects there is no boundary to point
+the imagery at.
+
+## Reproduce it
+
+```bash
+python3.11 -m venv .venv
+./.venv/bin/pip install requests rdflib pyshacl shapely pyproj pytest
+
+./.venv/bin/python src/fetch_register.py     # scrape WCC published statistics
+./.venv/bin/python src/fetch_spatial.py      # pull 2,761 polygons from the live FeatureServer
+./.venv/bin/python src/analyse_join.py       # the locatability finding
+./.venv/bin/python src/observability.py --sample 24   # real Sentinel-2 catalogue query
+./.venv/bin/python src/apply_standard.py     # SHACL conformance over the real data
+./.venv/bin/python -m pytest tests/ -q       # 14 tests: every rule fires on its negative case
+```
+
+`data/raw/` is not committed (53 MB); the fetch scripts regenerate it. `data/derived/`
+holds the computed results.
+
+## What is verified, and what is not
+
+- **Verified.** Polygon geometry is internally consistent: area recomputed from geometry
+  differs from the published `Area_Ha` by **-0.21%** across 2,761 features, with zero null
+  Project_IDs and zero unparseable geometries. The register table self-reconciles
+  (1,440 + 907 = 2,347 projects; 63,799 + 45,467 = 109,266 ha).
+- **Not verified.** The register is published only as aggregate statistics, not as a bulk
+  per-project download. The 1,262 unmapped projects are therefore **counted, not
+  enumerated**: we cannot name them. `apply_standard.py` instantiates only the 1,085
+  mapped projects and reports the rest at population level.
+- **Vintage mismatch.** Register figures are to 31 March 2026; the spatial layer was queried
+  30 July 2026 and refreshes quarterly. Some part of the gap may be timing rather than
+  absence. This cannot be resolved from public data alone.
+- **O1 count is a sampling artefact, not a finding.** `apply_standard.py` reports 1,062 O1
+  violations simply because observability was measured for 23 projects, not 1,085. It is not
+  evidence that those parcels are unobservable.
+- **Group projects.** `Group_ID` / `Group_name` may allow one registration to map to many
+  polygons or the reverse. Quantifying this needs the register's group structure, which is
+  not published.
+
+## Falsifiability
+
+If Forest Research publishes the missing boundaries, or a project-to-polygon crosswalk, or a
+per-feature provenance attribute, the numbers move and the checks re-run. That is the
+intended outcome. This is a standard for measuring a gap, not an argument that the gap is
+permanent.
+
+## Prior art in this line of work
+
+This transplants the three-failure-point structure of the
+[Parametric Payout Assurance Standard](https://github.com/fabio-rovai/payout-assurance-standard)
+from index insurance to nature finance. There, the differentiated contribution was
+**pre-event payability**: checking that a payout could physically reach a named household
+before the event, rather than auditing the payout afterwards. Here the equivalent is
+**locatability**: checking that a unit's ground can be found before anyone tries to measure
+carbon on it.
+
+The reusable thesis in both: **assurance belongs on the payer, and must be machine-checkable
+from what is already published.** Nothing new is asked of the landowner.
+
+## Licence
+
+Standard and documentation: **CC BY 4.0**. Code: **Apache-2.0**.
+
+Source data is Crown copyright / Open Government Licence v3.0 (spatial dataset) and
+Woodland Carbon Code published statistics. Neither is redistributed here; the fetch scripts
+retrieve them from source.

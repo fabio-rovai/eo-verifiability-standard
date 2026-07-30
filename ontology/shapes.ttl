@@ -1,0 +1,137 @@
+@prefix eovs: <https://w3id.org/eovs#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# EO Verifiability Standard: eleven rules across three failure points.
+#
+#   L1-L4  LOCATABILITY   do we know where the ground is?
+#   O1-O3  OBSERVABILITY  can a sensor see it, at the cadence the scheme needs?
+#   A1-A4  ATTRIBUTABILITY does the observation attach to the unit that was sold?
+#
+# Design rule inherited from the Parametric Payout Assurance Standard: a declared
+# unknown conforms, silence fails. Punishing admitted gaps teaches institutions to
+# hide gaps.
+
+## ================================================================= LOCATABILITY
+
+eovs:L1_UnitResolvesToProject a sh:NodeShape ;
+    sh:targetClass eovs:NatureFinanceUnit ;
+    sh:property [
+        sh:path eovs:issuedUnderProject ;
+        sh:minCount 1 ;
+        sh:message "L1: a unit must resolve to exactly one registered project. Without this the unit cannot be traced to ground." ;
+        sh:maxCount 1 ] .
+
+eovs:L2_ProjectHasBoundary a sh:NodeShape ;
+    sh:targetClass eovs:Project ;
+    sh:property [
+        sh:path eovs:hasParcel ;
+        sh:minCount 1 ;
+        sh:message "L2: a project must have at least one georeferenced parcel. This is the rule that 1,262 of 2,347 UK Woodland Carbon Code projects fail on the public data." ] .
+
+eovs:L3_ParcelHasCRS a sh:NodeShape ;
+    sh:targetClass eovs:Parcel ;
+    sh:property [
+        sh:path eovs:crs ;
+        sh:minCount 1 ;
+        sh:message "L3: a parcel boundary must declare its coordinate reference system. A boundary without a CRS cannot be intersected with imagery." ] .
+
+eovs:L4_BoundaryProvenanceDeclared a sh:NodeShape ;
+    sh:targetClass eovs:Parcel ;
+    sh:property [
+        sh:path eovs:boundaryProvenance ;
+        sh:minCount 1 ;
+        sh:message "L4: a parcel must declare how its boundary was derived and how confident that derivation is." ] .
+
+eovs:L4b_ProvenanceComplete a sh:NodeShape ;
+    sh:targetClass eovs:BoundaryProvenance ;
+    sh:property [
+        sh:path eovs:derivationMethod ;
+        sh:minCount 1 ;
+        sh:message "L4b: boundary provenance must state the derivation method." ] ;
+    sh:property [
+        sh:path eovs:boundaryConfidence ;
+        sh:minCount 1 ;
+        sh:message "L4b: boundary provenance must state a confidence level. eovs:Declared (declared unknown) is acceptable; omission is not." ] .
+
+## ================================================================ OBSERVABILITY
+
+eovs:O1_ObservationCapabilityDeclared a sh:NodeShape ;
+    sh:targetClass eovs:Parcel ;
+    sh:property [
+        sh:path eovs:observedBy ;
+        sh:minCount 1 ;
+        sh:message "O1: a parcel must declare at least one observation capability." ] .
+
+eovs:O2_CapabilityFullySpecified a sh:NodeShape ;
+    sh:targetClass eovs:ObservationCapability ;
+    sh:property [ sh:path eovs:sensor ; sh:minCount 1 ;
+        sh:message "O2: observation capability must name the sensor." ] ;
+    sh:property [ sh:path eovs:groundSampleDistanceM ; sh:minCount 1 ; sh:datatype xsd:decimal ;
+        sh:message "O2: observation capability must state ground sample distance in metres." ] ;
+    sh:property [ sh:path eovs:usabilityThreshold ; sh:minCount 1 ;
+        sh:message "O2: observation capability must state what makes a look usable. 'Number of scenes' without a usability threshold is not a cadence." ] ;
+    sh:property [ sh:path eovs:usableLooksPerYear ; sh:minCount 1 ; sh:datatype xsd:integer ;
+        sh:message "O2: observation capability must state measured usable looks per year." ] .
+
+eovs:O3_CadenceMeetsRequirement a sh:NodeShape ;
+    sh:targetClass eovs:ObservationCapability ;
+    sh:sparql [
+        sh:message "O3: measured usable looks per year is below the scheme's stated minimum. The parcel is locatable but not observable at the required cadence." ;
+        sh:prefixes eovs: ;
+        sh:select """
+            PREFIX eovs: <https://w3id.org/eovs#>
+            SELECT $this WHERE {
+                $this eovs:usableLooksPerYear ?got .
+                $this eovs:minimumLooksRequired ?need .
+                FILTER (?got < ?need)
+            }""" ] .
+
+## ============================================================= ATTRIBUTABILITY
+
+eovs:A1_IdentifierJoinHolds a sh:NodeShape ;
+    sh:targetClass eovs:Project ;
+    sh:sparql [
+        sh:message "A1: register identifier and map identifier disagree. The unit cannot be attributed to the mapped ground." ;
+        sh:prefixes eovs: ;
+        sh:select """
+            PREFIX eovs: <https://w3id.org/eovs#>
+            SELECT $this WHERE {
+                $this eovs:registerIdentifier ?r .
+                $this eovs:mapIdentifier ?m .
+                FILTER (str(?r) != str(?m))
+            }""" ] .
+
+eovs:A2_StatusVocabularyCrosswalked a sh:NodeShape ;
+    sh:targetClass eovs:Project ;
+    sh:sparql [
+        sh:message "A2: project carries a register status but no map status (or the reverse). The two vocabularies are not crosswalked, so lifecycle state cannot be reconciled." ;
+        sh:prefixes eovs: ;
+        sh:select """
+            PREFIX eovs: <https://w3id.org/eovs#>
+            SELECT $this WHERE {
+                { $this eovs:registerStatus ?rs . FILTER NOT EXISTS { $this eovs:mapStatus ?ms } }
+                UNION
+                { $this eovs:mapStatus ?ms . FILTER NOT EXISTS { $this eovs:registerStatus ?rs } }
+            }""" ] .
+
+eovs:A3_AreaReconciles a sh:NodeShape ;
+    sh:targetClass eovs:Project ;
+    sh:sparql [
+        sh:message "A3: registered area and mapped area differ by more than 5%. Units are issued against an area that the map does not corroborate." ;
+        sh:prefixes eovs: ;
+        sh:select """
+            PREFIX eovs: <https://w3id.org/eovs#>
+            SELECT $this WHERE {
+                $this eovs:registeredAreaHa ?reg .
+                $this eovs:mappedAreaHa ?map .
+                FILTER (?reg > 0 && abs(?reg - ?map) / ?reg > 0.05)
+            }""" ] .
+
+eovs:A4_VerificationPeriodDeclared a sh:NodeShape ;
+    sh:targetClass eovs:Project ;
+    sh:property [
+        sh:path eovs:verificationPeriodYears ;
+        sh:minCount 1 ; sh:datatype xsd:integer ;
+        sh:message "A4: project must declare its verification period, otherwise required observation cadence is undefined." ] .

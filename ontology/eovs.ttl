@@ -1,0 +1,98 @@
+@prefix eovs: <https://w3id.org/eovs#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix geo:  <http://www.opengis.net/ont/geosparql#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+
+<https://w3id.org/eovs> a owl:Ontology ;
+    dcterms:title "EO Verifiability Standard" ;
+    dcterms:description """A vocabulary for stating whether a nature-finance unit can be
+verified from Earth observation. Three failure points: locatability (do we know where the
+ground is), observability (can a sensor see it at the required cadence), attributability
+(does the observation attach to the unit that was sold).""" ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    owl:versionInfo "0.1.0" .
+
+## ---------------------------------------------------------------- core classes
+
+eovs:NatureFinanceUnit a owl:Class ;
+    rdfs:label "Nature finance unit" ;
+    rdfs:comment "A tradeable or payable claim on an environmental outcome: a woodland carbon unit, peatland carbon unit, biodiversity net gain unit, or an outcome payment." .
+
+eovs:Project a owl:Class ;
+    rdfs:label "Project" ;
+    rdfs:comment "The registered scheme against which units are issued." .
+
+eovs:Parcel a owl:Class ;
+    rdfs:subClassOf geo:Feature ;
+    rdfs:label "Parcel" ;
+    rdfs:comment "A georeferenced area of ground belonging to a project." .
+
+eovs:ObservationCapability a owl:Class ;
+    rdfs:label "Observation capability" ;
+    rdfs:comment "A declared ability to observe a parcel with a given sensor at a given cadence and resolution." .
+
+eovs:BoundaryProvenance a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "Boundary provenance" ;
+    rdfs:comment "How a parcel boundary came to exist, and how much it should be trusted." .
+
+## ---------------------------------------------------------------- properties
+
+eovs:issuedUnderProject a owl:ObjectProperty ;
+    rdfs:domain eovs:NatureFinanceUnit ; rdfs:range eovs:Project .
+
+eovs:hasParcel a owl:ObjectProperty ;
+    rdfs:domain eovs:Project ; rdfs:range eovs:Parcel .
+
+eovs:boundaryProvenance a owl:ObjectProperty ;
+    rdfs:domain eovs:Parcel ; rdfs:range eovs:BoundaryProvenance .
+
+eovs:observedBy a owl:ObjectProperty ;
+    rdfs:domain eovs:Parcel ; rdfs:range eovs:ObservationCapability .
+
+eovs:registerIdentifier a owl:DatatypeProperty ;
+    rdfs:comment "Identifier as it appears in the scheme register." .
+
+eovs:mapIdentifier a owl:DatatypeProperty ;
+    rdfs:comment "Identifier as it appears in the spatial dataset. Must equal the register identifier for the join to hold." .
+
+eovs:registerStatus a owl:DatatypeProperty .
+eovs:mapStatus a owl:DatatypeProperty .
+
+eovs:registeredAreaHa a owl:DatatypeProperty ; rdfs:range xsd:decimal .
+eovs:mappedAreaHa a owl:DatatypeProperty ; rdfs:range xsd:decimal .
+
+eovs:crs a owl:DatatypeProperty ;
+    rdfs:comment "Coordinate reference system of the boundary, as an EPSG URI or code." .
+
+eovs:derivationMethod a owl:DatatypeProperty ;
+    rdfs:comment "How the boundary was produced, e.g. applicant-supplied shapefile, third-party digitisation from aerial photography." .
+
+eovs:boundaryConfidence a owl:DatatypeProperty ;
+    rdfs:range eovs:ConfidenceLevel ;
+    rdfs:comment "Declared confidence in the boundary. An honest 'low' conforms; silence does not." .
+
+eovs:sensor a owl:DatatypeProperty .
+eovs:groundSampleDistanceM a owl:DatatypeProperty ; rdfs:range xsd:decimal .
+eovs:usableLooksPerYear a owl:DatatypeProperty ; rdfs:range xsd:integer ;
+    rdfs:comment "Count of acquisitions meeting the declared usability threshold over 12 months." .
+eovs:usabilityThreshold a owl:DatatypeProperty ;
+    rdfs:comment "What makes a look usable, e.g. eo:cloud_cover < 20." .
+eovs:minimumLooksRequired a owl:DatatypeProperty ; rdfs:range xsd:integer .
+
+eovs:verificationPeriodYears a owl:DatatypeProperty ; rdfs:range xsd:integer .
+
+## ---------------------------------------------------------------- vocabularies
+
+eovs:ConfidenceLevel a owl:Class ; rdfs:subClassOf skos:Concept .
+eovs:High     a eovs:ConfidenceLevel ; skos:prefLabel "high" .
+eovs:Medium   a eovs:ConfidenceLevel ; skos:prefLabel "medium" .
+eovs:Low      a eovs:ConfidenceLevel ; skos:prefLabel "low" .
+eovs:Declared a eovs:ConfidenceLevel ; skos:prefLabel "declared unknown" ;
+    rdfs:comment "The producer states they do not know. This conforms. Omitting the property does not." .

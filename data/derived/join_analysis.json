@@ -1,0 +1,95 @@
+{
+  "register_source": "https://www.woodlandcarboncode.org.uk/statistics",
+  "register_vintage": "31 March 2026",
+  "spatial_source": "https://services9.arcgis.com/RCPJF8Z8BrfjscvL/arcgis/rest/services/Woodland_Carbon_Code_Projects_Read_Only_View/FeatureServer/0",
+  "spatial_licence": "Open Government Licence v3.0",
+  "polygons_total": 2761,
+  "polygons_with_null_project_id": 0,
+  "polygons_with_unparseable_geometry": 0,
+  "distinct_project_ids_total": 1085,
+  "status_vocabulary_spatial": [
+    "Not Delivered",
+    "Pending Review - Validation (Participant)",
+    "Under Development",
+    "Validated",
+    "Verified"
+  ],
+  "status_vocabulary_register": [
+    "Self-assessed at year 15",
+    "Under development",
+    "Validated only",
+    "Verified at year 5"
+  ],
+  "by_country": [
+    {
+      "country": "England",
+      "registered_projects": 1001.0,
+      "mapped_distinct_project_ids": 340,
+      "unmapped_projects": 661.0,
+      "pct_projects_unmapped": 66.03396603396602,
+      "polygons": 675,
+      "registered_area_ha": 15094.0,
+      "mapped_published_area_ha": 8941.3,
+      "mapped_geometry_area_ha": 8934.4,
+      "unmapped_area_ha": 6152.7,
+      "pct_area_unmapped": 40.76284518139659,
+      "published_vs_geometry_area_delta_pct": 0.07634277964252142
+    },
+    {
+      "country": "Wales",
+      "registered_projects": 260.0,
+      "mapped_distinct_project_ids": 89,
+      "unmapped_projects": 171.0,
+      "pct_projects_unmapped": 65.76923076923077,
+      "polygons": 226,
+      "registered_area_ha": 3661.0,
+      "mapped_published_area_ha": 3002.1,
+      "mapped_geometry_area_ha": 3015.6,
+      "unmapped_area_ha": 658.9,
+      "pct_area_unmapped": 17.996940511608848,
+      "published_vs_geometry_area_delta_pct": -0.44805670057937763
+    },
+    {
+      "country": "Scotland",
+      "registered_projects": 971.0,
+      "mapped_distinct_project_ids": 631,
+      "unmapped_projects": 340.0,
+      "pct_projects_unmapped": 35.01544799176107,
+      "polygons": 1800,
+      "registered_area_ha": 89394.0,
+      "mapped_published_area_ha": 78136.1,
+      "mapped_geometry_area_ha": 78318.2,
+      "unmapped_area_ha": 11257.9,
+      "pct_area_unmapped": 12.593580251330094,
+      "published_vs_geometry_area_delta_pct": -0.23306004240593914
+    },
+    {
+      "country": "Northern Ireland",
+      "registered_projects": 115.0,
+      "mapped_distinct_project_ids": 25,
+      "unmapped_projects": 90.0,
+      "pct_projects_unmapped": 78.26086956521739,
+      "polygons": 60,
+      "registered_area_ha": 1117.0,
+      "mapped_published_area_ha": 456.2,
+      "mapped_geometry_area_ha": 455.7,
+      "unmapped_area_ha": 660.8,
+      "pct_area_unmapped": 59.15888811101164,
+      "published_vs_geometry_area_delta_pct": 0.10610591905255845
+    }
+  ],
+  "uk": {
+    "country": "UK",
+    "registered_projects": 2347.0,
+    "mapped_distinct_project_ids": 1085,
+    "unmapped_projects": 1262.0,
+    "pct_projects_unmapped": 53.77077119727311,
+    "polygons": 2761,
+    "registered_area_ha": 109266.0,
+    "mapped_published_area_ha": 90535.7,
+    "mapped_geometry_area_ha": 90723.9,
+    "unmapped_area_ha": 18730.3,
+    "pct_area_unmapped": 17.141948779935227,
+    "published_vs_geometry_area_delta_pct": -0.2079237925839654
+  }
+}
