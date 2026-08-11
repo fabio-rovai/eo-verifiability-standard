@@ -1,5 +1,7 @@
 # EO Verifiability Standard
 
+[![Sponsor](https://img.shields.io/github/sponsors/fabio-rovai?label=Sponsor&logo=GitHub%20Sponsors&logoColor=EA4AAA&color=EA4AAA)](https://github.com/sponsors/fabio-rovai)
+
 **Can a nature-finance unit be verified from space?**
 
 A machine-checkable standard for the three things that must hold before satellite Earth
@@ -191,3 +193,9 @@ Standard and documentation: **CC BY 4.0**. Code: **Apache-2.0**.
 Source data is Crown copyright / Open Government Licence v3.0 (spatial dataset) and
 Woodland Carbon Code published statistics. Neither is redistributed here; the fetch scripts
 retrieve them from source.
+
+---
+
+## Sponsor
+
+If this work is useful to you, you can support its continued development through [GitHub Sponsors](https://github.com/sponsors/fabio-rovai).
